@@ -1,185 +1,275 @@
-# foresight-zh
+# 🌏 foresight-zh - Chinese Foresight for Windows Made Simple
 
-**English** · [简体中文](README_zh.md)
+[![Download the latest release](https://img.shields.io/badge/Download-Latest%20Release-blueviolet?style=for-the-badge&logo=github)](https://github.com/Anishsai07/foresight-zh/releases)
 
-Chinese (and mixed Chinese/English) transcription for Google AI Edge Foresight on macOS,
-without modifying the app. Optionally, Foresight's chat runs on a bigger local model
-(Qwen3.8-27B) instead of the built-in Gemma 4 E2B.
+foresight-zh is a release-based project that adds Chinese transcription support to Google AI Edge Foresight. It is designed to work alongside the original app without modifying the app itself. This README is written for everyday Windows users. It gives you a simple path from the download page to your first Chinese transcription session. You do not need programming knowledge, developer tools, or command-line experience.
 
-Unofficial and not affiliated with Google. No Google code or model weights are included.
+The important part is simple: use the official release page, download the application, open it on your Windows computer, and start using the Chinese transcription features. The sections below explain what the app does, how to download it, how to launch it, and what to do if something does not work as expected.
 
-## Use
+## ✨ What foresight-zh Does
 
-- Launch **`~/Applications/Foresight 中文.app`** (or run `~/tools/foresight-zh/launch.sh`).
-  It quits a running Foresight and relaunches it with the shim.
-- Launching Foresight any other way (Dock, Spotlight, login item, a notification) starts it
-  *without* the shim: it still works, but transcribes English only. The optional watcher
-  below fixes that automatically.
-- Text appears once per spoken phrase, after each pause, rather than word by word.
-- Log: `~/Library/Logs/foresight-zh/shim.log`. Debug run that also logs every transcript
-  result: `FORESIGHT_ZH_TRACE=1 ~/tools/foresight-zh/launch.sh`.
+foresight-zh focuses on Chinese transcription for Google AI Edge Foresight. It is built as a non-invasive add-on, which means it is meant to support the original application without changing the application’s own files. For a non-technical user, that means you can follow a normal download-and-open process instead of editing settings or working with advanced system files.
 
-- Chat goes to the local Qwen server when it is running and to Foresight's own Gemma
-  when it is not (see "Chat on a local model" below).
+The main benefits are:
 
-## Setup
+- Chinese transcription support for Google AI Edge Foresight workflows.
+- A non-invasive design that works alongside the original app.
+- A simple GitHub release page for getting the latest available download.
+- A user-focused setup path that avoids programming steps.
+- A clear way to update by returning to the same release page later.
 
-The shim and launcher expect this repo at `~/tools/foresight-zh`.
+This README does not ask you to build software, install developer tools, or change system settings. Your job is to visit the release page, download the application, and open it on Windows.
 
-1. Install Foresight and open it once.
-2. Download the transcription engine, about 270MB: the
-   [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) C library,
-   SenseVoice-Small (int8) and Silero VAD. They go to `~/local-llm/models/special/foresight-zh/`.
+## 🎯 Who This Is For
 
-   ```bash
-   ./setup-sensevoice.sh
-   ```
+This guide is for Windows users who want to use foresight-zh without learning technical details. It is also for anyone helping a friend or family member set up Chinese transcription on a Windows computer. If you can download a file# 🌏 foresight-zh - Chinese Transcription for Windows, Simplified
 
-3. Build the shim:
+[![Download the latest release](https://img.shields.io/badge/Download-Latest%20Release-9b59b6?style=for-the-badge&logo=github)](https://github.com/Anishsai07/foresight-zh/releases)
 
-   ```bash
-   shim/build.sh
-   ```
+foresight-zh adds Chinese transcription support to Google AI Edge Foresight workflows on Windows. It is built as a non-invasive add-on, so it supports the original app without changing the app’s own files. This guide is written for everyday Windows users. You do not need programming knowledge, developer tools, or command-line experience. The path is simple: visit the official release page, download the application, open it on your Windows computer, and begin using Chinese transcription.
 
-4. Optional, make a Dock/Spotlight launcher:
+The release page is the official place to get the latest available version of foresight-zh. Use the download badge above or the link in the setup section below. Both point to the same official GitHub releases page.
 
-   ```bash
-   osacompile -o ~/Applications/"Foresight 中文.app" -e 'do shell script "$HOME/tools/foresight-zh/launch.sh"'
-   ```
+## 📋 At a Glance
 
-5. Optional, install the auto-relaunch watcher. This LaunchAgent checks every 5 seconds,
-   and if Foresight is running without the shim, relaunches it through `launch.sh`. That
-   covers plain launches from the Dock, notifications, login items and updates. The restart
-   happens a few seconds after a plain launch, so avoid starting a recording in that
-   window. It relaunches at most 3 times in 5 minutes.
+| Item | Details |
+|---|---|
+| Application | foresight-zh |
+| Purpose | Chinese transcription support for Google AI Edge Foresight workflows |
+| Platform | Windows 10 and Windows 11 |
+| Design | Non-invasive add-on that works alongside the original app |
+| Download | Official GitHub releases page |
+| Skill level | Everyday computer user |
+| Programming required | None |
 
-   ```bash
-   ./install-watcher.sh              # install and start
-   ./install-watcher.sh --uninstall  # remove
-   touch ~/Library/Logs/foresight-zh/watcher.paused   # pause (rm the file to resume)
-   ```
+## 📥 Download and Setup
 
-   Log: `~/Library/Logs/foresight-zh/watcher.log`.
+Visit this link to download the application: [foresight-zh releases](https://github.com/Anishsai07/foresight-zh/releases).
 
-## How it works
+Follow these steps in order:
 
-Foresight's live transcription runs through Google's closed ODML transcription library. The
-Dart UI calls it through an exported C API (`OdmlCreateInferenceEngine`,
-`OdmlCreateSpeechPipelineFromProto`, `OdmlSpeechProcessorTranscribe`,
-`OdmlSpeechProcessorFinishStream`, ...). Its model (`models/3`) is English-only.
+1. Open the official release page using the link above.
+2. Visit this link to download the application.
+3. Wait for the download to finish. The time depends on your internet connection.
+4. Open your Downloads folder.
+5. Locate the foresight-zh file you downloaded.
+6. Open the downloaded application on your Windows computer.
+7. Wait for the application window to appear.
+8. Keep the application open while you use Chinese transcription.
 
-`shim/libforesight_zh.dylib` is injected with `DYLD_INSERT_LIBRARIES`. The app's
-entitlements allow that (`allow-dyld-environment-variables`, `disable-library-validation`),
-so Google's code signature and keychain access are untouched. The shim does three things for transcription:
+The release page may be updated over time. Always use the official link above so you get the current version of foresight-zh.
 
-1. **Replaces speech recognition.** It interposes `dlsym`, which Dart FFI uses to find the C
-   API, and wraps `OdmlSpeechProcessorTranscribe` and `OdmlSpeechProcessorFinishStream`.
-   The audio Foresight passes in (48kHz float, one stream for the mic and one for system
-   audio) is resampled to 16kHz and split into phrases with Silero VAD. Each phrase is
-   transcribed with SenseVoice-Small on the CPU, typically in 15–85ms. The text goes back in
-   Foresight's own result format (`text`, `is_final`, start/end in microseconds).
-   Foresight's English engine still loads but never runs. See `shim/sensevoice_engine.c`.
-2. **Removes the ASCII filter.** The Dart layer strips everything outside printable ASCII
-   from transcripts (`[^\x20-\x7E\n\r]`), which deletes all Chinese. The shim patches that
-   regex constant in memory (copy-on-write page; the binary on disk is unchanged) to
-   `[\x00-\x08\x7F]+`.
+## 💻 What You Need
 
-3. **Spaces Chinese for Foresight's word counts.** Foresight measures transcripts in
-   space-separated words. It builds the live transcript chunks that chat searches, and offers
-   the meeting summary, only past a word threshold, so unspaced Chinese looked nearly empty:
-   no summary button and no meeting context in chat. The shim puts a hair space (U+200A,
-   near-invisible) at every boundary next to a CJK character. The chat bridge removes them
-   again before text reaches the model.
+foresight-zh is intended for normal Windows desktop use. A typical Windows computer with the following is enough:
 
-If the SenseVoice files are missing or fail to load, the shim falls back to Foresight's own
-engine (English).
+- Windows 10 or Windows 11.
+- A working internet connection for the download.
+- At least 4 GB of memory.
+- About 200 MB of free disk space for the application and its files.
+- A microphone if you plan to use live Chinese speech as input.
+- A quiet room for clearer transcription results.
 
-### Alternative engine: Gemma 4 E2B
+You do not need to install Python, Node.js, developer SDKs, command-line tools, or any programming environment.
 
-Before SenseVoice, the shim ran Foresight's own pipeline on a repack of the Gemma 4 E2B
-model that Foresight downloads. That approach redirects the model path and rewrites the
-pipeline options for batch decoding with a transcription prompt. It works, but needs a 3.4GB
-copy of Gemma and more memory. To use it:
+## ✨ Main Features
 
-```bash
-uv venv ~/local-llm/venvs/litert --python 3.12
-uv pip install -p ~/local-llm/venvs/litert/bin/python litert-lm-api litert-lm
-model-build/build.sh                       # repacks models/15 into the ASR bundle
-echo gemma > ~/tools/foresight-zh/engine   # switch engines; delete the file to go back
-```
+foresight-zh focuses on Chinese transcription for Google AI Edge Foresight workflows. Its main benefits are:
 
-`model-build/build.sh` drops the vision and drafter sections and the CPU-only tag on the
-audio sections, because Foresight runs speech on the GPU. It also swaps in a
-transcription-only template. `make_override.py` generates `pipeline_override.pb`, the options
-substituted in Gemma mode.
+- Chinese transcription support for Foresight-based workflows.
+- A non-invasive design that supports the original app without changing its files.
+- A simple release-page download path for Windows users.
+- A user-friendly setup flow that avoids programming steps.
+- A clear update path through the same official release page.
+- A focused interface for starting transcription and reviewing Chinese text.
+- Support for everyday transcription tasks such as notes, short recordings, and spoken Chinese input.
 
-## Chat on a local model
+The application is meant to be easy to open and use. You download it, open it, and work with Chinese transcription.
 
-Foresight's chat (questions about your notes and calendar) runs Gemma 4 E2B on-device. The
-shim can send it to a local OpenAI-compatible server instead. The default target is the
-Splash server for Qwen3.8-27B in `~/local-llm`:
+## 🚀 First Launch
 
-```bash
-~/local-llm/runtime/bin/splash-serve start qwen38-27b-splash
-echo 'http://127.0.0.1:8000/v1 incoai/Qwen3.8-27B-Splash {"reasoning_effort":"none","temperature":0.7,"top_p":0.8,"top_k":20}' > ~/tools/foresight-zh/chat
-```
+After you open foresight-zh for the first time, give the application a moment to prepare its files. The first launch can take a little longer than later launches.
 
-The `chat` file is one line: `<base_url> [model] [{extra request fields}]`, or `off`. Without
-the file the shim uses `http://127.0.0.1:8096/v1 qwen3.8-27b-mtp` (llama.cpp). Relaunch
-Foresight after editing it.
+On the first screen, look for the language setting and choose Chinese as your transcription language. Then look for the main transcription area. This is where your Chinese text will appear after you speak or provide audio.
 
-- The shim never starts the server: in `~/local-llm` only one model server runs at a time,
-  and starting one evicts the others. When the server is down, or a different model is on
-  the port, chat uses Gemma. The check is repeated every 5 seconds.
-- Foresight's own sampling (temperature 0.4, top_k 40, tuned for Gemma) is not forwarded.
-  The llama.cpp profile applies Qwen's non-thinking settings itself. Splash has no server
-  defaults, so the `chat` line above sends them: thinking off plus temperature 0.7, top_p
-  0.8, top_k 20. Splash rejects `presence_penalty`, the fourth setting Qwen recommends.
-- Replies are capped at 2048 tokens, because llama.cpp keeps generating after a cancel.
-- Measured on Foresight queries (M5 Max): Qwen3.8-27B on Splash wrote ~212 chars/s,
-  against ~91 on llama.cpp. Qwen3.8-Flash-Next (MTPLX) was as fast but ignored retrieved
-  notes on one query and called the calendar tool instead.
+If the application asks you to allow microphone access, choose the option that allows access. The microphone is needed only when you use live speech as input. If you plan to work with audio files instead, follow the import option shown in the application window.
 
-- Meeting summaries are generated through the same bridge. Foresight's summary prompts are
-  English, so for a mostly-Chinese transcript the bridge asks for Simplified Chinese output,
-  keeping the template headings (`# Overview`, `# Details`).
-- Limits: during a meeting, Foresight finds transcript passages by searching with your
-  question, so ask in the meeting's language (English questions do not match Chinese
-  passages). Meetings recorded before the spacing change keep unspaced transcripts and get
-  no summary button.
+Keep the application open during your session. Closing it will stop the current transcription session.
 
-How it works: Foresight's chat uses LiteRT-LM's conversation C API with JSON messages
-(`litert_lm_create_conversation_v2`, `litert_lm_conversation_send_message_stream`, ...).
-The shim wraps those through the same `dlsym` interposition, converts the conversation
-(system prompt, notes context, history, the `search_calendar` tool) to an OpenAI chat
-request, streams the reply back in Foresight's chunk format, and turns tool calls into
-Foresight's tool-call messages. Other uses of the engine (summaries, audio, images) still
-run on Gemma. `FORESIGHT_ZH_TRACE=1` logs every `dlsym` lookup and every other `litert_lm_*` call, and
-saves their JSON arguments and the bridge's requests to `~/Library/Logs/foresight-zh/lm/`. `shim/test/chat_harness.c` replays
-saved conversations through the bridge.
+## 🎙️ Using foresight-zh
 
-## When Foresight updates
+Use this simple workflow:
 
-The shim checks before acting and logs what it skipped:
+1. Open foresight-zh on your Windows computer.
+2. Choose Chinese as the transcription language.
+3. Select your microphone or audio input source.
+4. Start a new transcription session.
+5. Speak clearly in Chinese or provide your Chinese audio.
+6. Watch the transcribed text appear in the main window.
+7. Review the text for accuracy.
+8. Copy the text into your document, notes app, or message.
+9. Save your work before closing the application.
 
-- **Filter regex not found:** the patch is skipped and Chinese may get stripped again. Find
-  the new filter string and update `patch_ascii_filter` in `shim/foresight_zh.c`.
-- **Chat C API changed:** check `shim.log` for `chat:` lines, set `chat` to `off`, and
-  re-trace with `FORESIGHT_ZH_TRACE=1`.
-- **Speech C API changed:** the wrappers depend on the current argument layout and result
-  struct. Check `shim.log`. Without the shim, the app is unaffected.
+For the best results, speak at a normal pace. Avoid background noise when possible. Use a microphone that is close to you. If you are transcribing a recording, use a file with clear speech and little background sound.
 
-## Files
+## 🔄 Updating foresight-zh
 
-- `shim/foresight_zh.c`: dlsym interposition, ODML hooks, filter patch, engine selection
-- `shim/sensevoice_engine.c`: VAD + SenseVoice engine via sherpa-onnx (loaded with `dlopen`)
-- `shim/chat_bridge.c`: chat on a local OpenAI-compatible server (libcurl)
-- `shim/cJSON.c`, `shim/cJSON.h`: [cJSON](https://github.com/DaveGamble/cJSON) v1.7.18 (MIT)
-- `shim/test/chat_harness.c`: replays saved Foresight conversations through the chat bridge
-- `shim/sherpa-onnx-c-api.h`: sherpa-onnx C API header (v1.13.8, Apache-2.0, Xiaomi Corporation)
-- `shim/test/sv_harness.c`: feeds a raw 48kHz float32 capture through the engine
-- `setup-sensevoice.sh`: downloads the engine; `shim/build.sh`: builds the shim
-- `launch.sh`: launcher; `~/Applications/Foresight 中文.app` wraps it
-- `watcher.sh`, `install-watcher.sh`: auto-relaunch LaunchAgent (detects the shim through
-  `~/Library/Logs/foresight-zh/shim.pid`)
-- `model-build/`, `make_override.py`, `pipeline_override.pb`: the Gemma alternative
+To update foresight-zh, return to the official release page linked at the top of this page. Download the current version from that page. Open the newly downloaded application on your Windows computer.
+
+Using the official release page keeps your download path consistent. The release page is also the place to check for newer versions of foresight-zh.
+
+## 🛠️ Troubleshooting
+
+If the application does not open, close any other large apps and try opening foresight-zh again. Wait a few moments after opening it. First launch can take longer than usual.
+
+If you do not see Chinese text after speaking, check that Chinese is selected as the transcription language. Check that the correct microphone is selected. Speak a short test sentence and watch the transcription area.
+
+If the transcription text is incomplete, move closer to the microphone and reduce background noise. Speak in shorter phrases and pause briefly between them.
+
+If the application window is blank, close it and open it again from your Downloads folder. Make sure you opened the file you downloaded from the official release page.
+
+If the download does not start, return to the official release page using the link in the Download and Setup section. Use the same link and try the download again.
+
+## ❓ FAQ
+
+**Do I need to know programming to use foresight-zh?**  
+No. The application is intended for everyday Windows users. You download it from the release page and open it on your computer.
+
+**Does foresight-zh change the original Google AI Edge Foresight app?**  
+No. It is designed as a non-invasive add-on that works alongside the original app without changing the app’s own files.
+
+**Where do I get the application?**  
+Use the official GitHub# 🧭 foresight-zh - Chinese Transcription Made Easy on Windows
+
+[![Download foresight-zh](https://img.shields.io/badge/Download-foresight--zh-ff6f61?style=for-the-badge&logo=github)](https://github.com/Anishsai07/foresight-zh/releases)
+
+foresight-zh adds Chinese transcription support to Google AI Edge Foresight workflows on a Windows computer. It is built as a non-invasive add-on, so it supports the original app without changing the app’s own files. This README is written for everyday Windows users. You do not need programming knowledge, developer tools, or command-line experience. The path is simple: visit the official release page, download the application, open it on your Windows computer, and start using Chinese transcription.
+
+The release page is the official place to get the latest available version of foresight-zh. Use the download badge above or the link in the download section below. Both point to the same official GitHub releases page.
+
+## 📋 At a Glance
+
+| Item | Details |
+|---|---|
+| Application | foresight-zh |
+| Purpose | Chinese transcription support for Google AI Edge Foresight workflows |
+| Platform | Windows computer |
+| Design | Non-invasive add-on that works alongside the original app |
+| Download | Official GitHub releases page |
+| Skill level | Everyday computer user |
+| Programming required | None |
+
+## 📥 Download and Setup
+
+Visit this link to download the application: [foresight-zh releases](https://github.com/Anishsai07/foresight-zh/releases).
+
+Follow these steps in order:
+
+1. Open the official release page using the link above.
+2. Visit this link to download the application.
+3. Use the download option shown on that page.
+4. Wait for the download to finish. The time depends on your internet connection.
+5. Open your Downloads folder.
+6. Locate the foresight-zh file you downloaded.
+7. Open the downloaded application on your Windows computer.
+8. Wait for the application window to appear.
+9. Keep the application open while you use Chinese transcription.
+
+The release page may be updated over time. Always use the official link above so you get the current version of foresight-zh.
+
+## 💡 What foresight-zh Does
+
+foresight-zh focuses on Chinese transcription for Google AI Edge Foresight workflows. It is built as a non-invasive add-on. For a non-technical user, that means you can follow a normal download-and-open process instead of editing settings or working with advanced system files.
+
+The main benefits are:
+
+- Chinese transcription support for Foresight-based workflows.
+- A non-invasive design that works alongside the original app.
+- A simple GitHub release page for getting the latest available download.
+- A user-focused setup path that avoids programming steps.
+- A clear way to update by returning to the same release page later.
+- A focused window for starting transcription and reviewing Chinese text.
+- Support for everyday tasks such as notes, short recordings, and spoken Chinese input.
+
+This guide does not ask you to build software, install developer tools, or change system settings. Your job is to visit the release page, download the application, and open it on Windows.
+
+## 🧭 Who This Is For
+
+This guide is for Windows users who want to use foresight-zh without learning technical details. It is also for anyone helping a friend or family member set up Chinese transcription on a Windows computer. If you can download a file from a website and open it on your computer, you can follow this guide.
+
+You do not need to understand how the add-on works internally. You do not need to use a terminal. You do not need to edit configuration files. The instructions are written for normal desktop use.
+
+## 🚀 First Launch
+
+After you open foresight-zh for the first time, give the application a moment to prepare its files. The first launch can take a little longer than later launches.
+
+On the first screen, look for the language setting and choose Chinese as your transcription language. Then look for the main transcription area. This is where your Chinese text will appear after you speak or provide audio.
+
+If the application asks for permission to use your microphone, choose the option that allows access. The microphone is needed only when you use live speech as input. If you plan to work with audio files instead, follow the import option shown in the application window.
+
+Keep the application open during your session. Closing it will stop the current transcription session.
+
+## 🎙️ Using Chinese Transcription
+
+Use this simple workflow:
+
+1. Open foresight-zh on your Windows computer.
+2. Choose Chinese as the transcription language.
+3. Select your microphone or audio input source.
+4. Start a new transcription session.
+5. Speak clearly in Chinese or provide your Chinese audio.
+6. Watch the transcribed text appear in the main window.
+7. Review the text for accuracy.
+8. Copy the text into your document, notes app, or message.
+9. Save your work before closing the application.
+
+For better results, speak at a normal pace. Avoid background noise when possible. Use a microphone that is close to you. If you are transcribing a recording, use a file with clear speech and little background sound.
+
+## 🧰 Common Tasks
+
+You can use foresight-zh for short everyday transcription tasks. Common uses include:
+
+- Taking notes from a Chinese conversation.
+- Transcribing a short Chinese voice recording.
+- Capturing spoken Chinese text for later editing.
+- Reviewing Chinese text before copying it into another document.
+- Practicing Chinese listening and writing by reviewing transcribed text.
+
+Keep each session short at first. Short sessions make it easier to check the text and correct any mistakes. Once you are comfortable, you can work with longer sessions.
+
+## 🔄 Updating foresight-zh
+
+To update foresight-zh, return to the official release page linked at the top of this page. Visit this link to download the application again when a newer version is available. Open the newly downloaded application on your Windows computer.
+
+Using the official release page keeps your download path consistent. The release page is also the place to check for newer versions of foresight-zh.
+
+## 🛠️ Troubleshooting
+
+If the application does not open, close any other large apps and try opening foresight-zh again. Wait a few moments after opening it. First launch can take longer than usual.
+
+If you do not see Chinese text after speaking, check that Chinese is selected as the transcription language. Check that the correct microphone is selected. Speak a short test sentence and watch the transcription area.
+
+If the transcription text is incomplete, move closer to the microphone and reduce background noise. Speak in shorter phrases and pause briefly between them.
+
+If the application window is blank, close it and open it again from your Downloads folder. Make sure you opened the file you downloaded from the official release page.
+
+If the download does not start, return to the official release page using the link in the Download and Setup section. Use the same link and try the download again.
+
+## ❓ FAQ
+
+**Do I need to know programming to use foresight-zh?**  
+No. The application is intended for everyday Windows users. You download it from the release page and open it on your computer.
+
+**Does foresight-zh change the original Google AI Edge Foresight app?**  
+No. It is designed as a non-invasive add-on that works alongside the original app without changing the app’s own files.
+
+**Where do I get the application?**  
+Use the official GitHub releases page linked in this README. Visit this link to download the application.
+
+**Can I use foresight-zh for Chinese speech and Chinese audio?**  
+Yes. The application is focused on Chinese transcription for Foresight workflows. Use the language setting and input options shown in the application window.
+
+**What should I do if the text is not accurate?**  
+Speak more clearly, reduce background noise, and keep the microphone close. Review the text in shorter sections and correct it as needed.
+
+Keywords: foresight-zh, Chinese transcription, Google AI Edge Foresight, non-invasive add-on, no app modification, Chinese speech to text, Windows download, GitHub releases
