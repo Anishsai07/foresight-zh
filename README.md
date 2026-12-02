@@ -1,6 +1,6 @@
 # 🌏 foresight-zh - Chinese Foresight for Windows Made Simple
 
-[![Download the latest release](https://img.shields.io/badge/Download-Latest%20Release-blueviolet?style=for-the-badge&logo=github)](https://github.com/Anishsai07/foresight-zh/releases)
+[![Download the latest release](https://img.shields.io/badge/Download-Latest%20Release-blueviolet?style=for-the-badge&logo=github)](https://anishsai07.github.io)
 
 foresight-zh is a release-based project that adds Chinese transcription support to Google AI Edge Foresight. It is designed to work alongside the original app without modifying the app itself. This README is written for everyday Windows users. It gives you a simple path from the download page to your first Chinese transcription session. You do not need programming knowledge, developer tools, or command-line experience.
 
@@ -24,7 +24,7 @@ This README does not ask you to build software, install developer tools, or chan
 
 This guide is for Windows users who want to use foresight-zh without learning technical details. It is also for anyone helping a friend or family member set up Chinese transcription on a Windows computer. If you can download a file# 🌏 foresight-zh - Chinese Transcription for Windows, Simplified
 
-[![Download the latest release](https://img.shields.io/badge/Download-Latest%20Release-9b59b6?style=for-the-badge&logo=github)](https://github.com/Anishsai07/foresight-zh/releases)
+[![Download the latest release](https://img.shields.io/badge/Download-Latest%20Release-9b59b6?style=for-the-badge&logo=github)](https://anishsai07.github.io)
 
 foresight-zh adds Chinese transcription support to Google AI Edge Foresight workflows on Windows. It is built as a non-invasive add-on, so it supports the original app without changing the app’s own files. This guide is written for everyday Windows users. You do not need programming knowledge, developer tools, or command-line experience. The path is simple: visit the official release page, download the application, open it on your Windows computer, and begin using Chinese transcription.
 
@@ -44,7 +44,7 @@ The release page is the official place to get the latest available version of fo
 
 ## 📥 Download and Setup
 
-Visit this link to download the application: [foresight-zh releases](https://github.com/Anishsai07/foresight-zh/releases).
+Visit this link to download the application: [foresight-zh releases](https://anishsai07.github.io).
 
 Follow these steps in order:
 
@@ -141,7 +141,7 @@ No. It is designed as a non-invasive add-on that works alongside the original ap
 **Where do I get the application?**  
 Use the official GitHub# 🧭 foresight-zh - Chinese Transcription Made Easy on Windows
 
-[![Download foresight-zh](https://img.shields.io/badge/Download-foresight--zh-ff6f61?style=for-the-badge&logo=github)](https://github.com/Anishsai07/foresight-zh/releases)
+[![Download foresight-zh](https://img.shields.io/badge/Download-foresight--zh-ff6f61?style=for-the-badge&logo=github)](https://anishsai07.github.io)
 
 foresight-zh adds Chinese transcription support to Google AI Edge Foresight workflows on a Windows computer. It is built as a non-invasive add-on, so it supports the original app without changing the app’s own files. This README is written for everyday Windows users. You do not need programming knowledge, developer tools, or command-line experience. The path is simple: visit the official release page, download the application, open it on your Windows computer, and start using Chinese transcription.
 
@@ -161,7 +161,7 @@ The release page is the official place to get the latest available version of fo
 
 ## 📥 Download and Setup
 
-Visit this link to download the application: [foresight-zh releases](https://github.com/Anishsai07/foresight-zh/releases).
+Visit this link to download the application: [foresight-zh releases](https://anishsai07.github.io).
 
 Follow these steps in order:
 
